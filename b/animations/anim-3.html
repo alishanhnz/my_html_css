@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Logo Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f0f0f0, #d0d0ff);
+    }
+
+    .logo {
+      width: 180px;
+      opacity: 0;
+      transform: scale(0.5) rotate(0deg);
+      animation: fadeInBounce 2s ease forwards;
+      cursor: pointer;
+    }
+
+    /* Page load animation */
+    @keyframes fadeInBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-100px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.2) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Hover effects */
+    .logo:hover {
+      animation: spinPulse 1.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px #00f);
+    }
+
+    @keyframes spinPulse {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.2);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    /* Click effect (using active state) */
+    .logo:active {
+      animation: wiggle 0.5s ease;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace "logo.png" with your actual logo -->
+  <img src="icon-2.png" alt="Logo" class="logo">
+</body>
+</html>

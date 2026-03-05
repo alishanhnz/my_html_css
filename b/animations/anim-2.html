@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP Logo Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+
+    .logo {
+      width: 150px;
+      opacity: 0; /* start hidden */
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace "logo.png" with your actual logo -->
+  <img src="icons/binance.svg" alt="Logo" class="logo" id="logo">
+
+  <!-- GSAP CDN -->
+  <script src="icons/binance.svg"></script>
+  <script>
+    // Animate on page load
+    gsap.from("#logo", {
+      duration: 2,
+      opacity: 0,
+      scale: 0.5,
+      y: -100,
+      ease: "bounce"
+    });
+
+    // Add hover effect
+    const logo = document.getElementById("logo");
+    logo.addEventListener("mouseenter", () => {
+      gsap.to("#logo", { duration: 1, rotation: 360, scale: 1.2, ease: "power2.inOut" });
+    });
+    logo.addEventListener("mouseleave", () => {
+      gsap.to("#logo", { duration: 1, rotation: 0, scale: 1, ease: "power2.inOut" });
+    });
+  </script>
+</body>
+</html>
